@@ -1,0 +1,56 @@
+{
+  "expo": {
+    "name": "Inventra",
+    "slug": "inventra",
+    "scheme": "inventra",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#fff9ed",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "day.inventra.app"
+    },
+    "android": {
+      "package": "day.inventra.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#00231c",
+        "foregroundImage": "./assets/android-icon-foreground.png"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "output": "single"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 140,
+          "backgroundColor": "#fff9ed",
+          "dark": {
+            "image": "./assets/splash-icon.png",
+            "backgroundColor": "#1f1b17"
+          }
+        }
+      ],
+      "expo-sharing",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Inventra uses the camera to read barcodes and QR codes.",
+          "microphonePermission": false,
+          "recordAudioAndroid": false
+        }
+      ],
+      "expo-notifications"
+    ],
+    "experiments": {
+      "tsconfigPaths": false
+    }
+  }
+}

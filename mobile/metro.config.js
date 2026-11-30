@@ -3,7 +3,7 @@ const { getDefaultConfig } = require('expo/metro-config')
 
 const config = getDefaultConfig(__dirname)
 const mobileSrc = path.resolve(__dirname, 'src')
-const webSrc = path.resolve(__dirname, '../web/src')
+const webSrc = path.resolve(__dirname, '../apps/web/src')
 
 // The app shares the website's texts, API calls and formatting instead of copying them.
 // "@/lib/format" means src/lib/format here if it exists, and otherwise the website's file. So a

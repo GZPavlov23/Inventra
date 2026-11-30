@@ -6,7 +6,7 @@
     "paths": {
       "@/*": [
         "./src/*",
-        "../web/src/*"
+        "../apps/web/src/*"
       ],
       "react": [
         "./node_modules/@types/react"

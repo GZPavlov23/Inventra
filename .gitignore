@@ -36,4 +36,4 @@ ml/models/*.joblib
 cloudflared.log
 
 # Videos and screenshots of the previous app (they show private notifications)
-apps/mobile/inspo/
+mobile/inspo/

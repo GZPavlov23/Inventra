@@ -34,3 +34,6 @@ ml/models/*.joblib
 
 # The tunnel's log, written by apps/api/scripts/serve.py
 cloudflared.log
+
+# Videos and screenshots of the previous app (they show private notifications)
+apps/mobile/inspo/

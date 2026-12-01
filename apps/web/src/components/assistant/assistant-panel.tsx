@@ -1,8 +1,9 @@
 import { useMutation, useQuery } from '@tanstack/react-query'
-import { ArrowUp, RotateCcw, Sparkles, X } from 'lucide-react'
+import { ArrowUp, MessageCircle, RotateCcw, X } from 'lucide-react'
 import { type FormEvent, type KeyboardEvent, type ReactNode, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 
+import logoMark from '@/assets/logo-mark.png'
 import { useCan } from '@/auth/use-auth'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
@@ -197,7 +198,7 @@ export function Assistant() {
           <header className="flex items-start justify-between gap-3 border-b px-4 py-3">
             <div className="min-w-0">
               <h2 id="assistant-title" className="flex items-center gap-2 font-heading text-base font-bold">
-                <Sparkles className="size-4 text-signal" aria-hidden />
+                <img src={logoMark} alt="" className="size-5 rounded-md" />
                 {t.assistant.title}
               </h2>
               <p className="text-xs text-muted-foreground">{t.assistant.description}</p>
@@ -321,9 +322,19 @@ export function Assistant() {
         aria-expanded={open}
         title={t.assistant.title}
         onClick={() => setOpen(!open)}
-        className="fixed right-4 bottom-5 z-40 flex size-14 cursor-pointer items-center justify-center rounded-full bg-primary text-primary-foreground shadow-[0_12px_28px_rgb(45_42_38/0.28)] transition-transform outline-offset-4 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-ring sm:right-6"
+        className="fixed right-4 bottom-5 z-40 size-14 cursor-pointer rounded-[1.125rem] shadow-[0_12px_28px_rgb(20_60_45/0.35)] transition-transform outline-offset-4 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-ring sm:right-6"
       >
-        {open ? <X className="size-6" aria-hidden /> : <Sparkles className="size-6" aria-hidden />}
+        {/* Our own logo, like an app icon, with a mustard chat bubble for the assistant. */}
+        <img src={logoMark} alt="" className="size-full rounded-[1.125rem]" />
+        {open ? (
+          <span aria-hidden className="absolute inset-0 flex items-center justify-center rounded-[1.125rem] bg-[#0b2a22]/80 text-white">
+            <X className="size-6" />
+          </span>
+        ) : (
+          <span aria-hidden className="absolute -top-1.5 -right-1.5 flex size-6 items-center justify-center rounded-full bg-signal text-[#2b2622] ring-2 ring-background">
+            <MessageCircle className="size-3.5" strokeWidth={2.6} />
+          </span>
+        )}
       </button>
     </>
   )

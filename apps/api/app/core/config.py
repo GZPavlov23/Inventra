@@ -37,10 +37,12 @@ class Settings(BaseSettings):
     # The in-app assistant (Gemini). Without GEMINI_API_KEY it is simply not offered.
     gemini_api_key: SecretStr = SecretStr("")
     # Tried in this order: on the free tier a model is often busy, and the next one answers.
+    # Flash-Lite first: measured on 1 December, it answered a whole question in about 2 seconds
+    # while the larger ones were out of quota or took 20 seconds to time out.
     assistant_models: Annotated[list[str], NoDecode] = [
+        "gemini-3.5-flash-lite",
         "gemini-3.8-flash",
         "gemini-3.6-flash",
-        "gemini-3.5-flash-lite",
     ]
     # A cap per person, so a stuck tab or a curious visitor can't run up the bill.
     assistant_questions_per_hour: int = 40

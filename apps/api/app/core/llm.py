@@ -11,6 +11,8 @@ so they are kept exactly as they arrived.
 
 import json
 import logging
+import threading
+import time
 from dataclasses import dataclass, field, replace
 from functools import lru_cache
 from typing import Any, Protocol
@@ -25,7 +27,11 @@ from app.core.exceptions import AssistantFailedError, AssistantUnavailableError
 logger = logging.getLogger("inventra.assistant")
 
 # Per model: a slow one is given up on, and the next one tried.
-TIMEOUT_MS = 20_000
+TIMEOUT_MS = 10_000
+# A busy model is left alone this long, instead of being waited on for every question. Too many
+# requests in a minute (429) clears quickly; an overloaded or slow model takes longer.
+REST_SECONDS = 300
+REST_AFTER_LIMIT_SECONDS = 60
 # Room for the model's thinking as well as the answer.
 MAX_OUTPUT_TOKENS = 8192
 # Ways a model says no, rather than answers.
@@ -105,6 +111,20 @@ class GeminiModel:
             ),
         )
         self.models = models
+        # Busy models and when they may be asked again.
+        self.resting: dict[str, float] = {}
+        self.lock = threading.Lock()
+
+    def _available(self) -> list[str]:
+        now = time.monotonic()
+        with self.lock:
+            awake = [model for model in self.models if self.resting.get(model, 0) <= now]
+        # When every model is resting, all are tried anyway: better a wait than no answer.
+        return awake or self.models
+
+    def _rest(self, model: str, seconds: float = REST_SECONDS) -> None:
+        with self.lock:
+            self.resting[model] = time.monotonic() + seconds
 
     def question(self, text: str) -> types.Content:
         return types.Content(role="user", parts=[types.Part(text=text)])
@@ -147,7 +167,7 @@ class GeminiModel:
         contents = [item.content if isinstance(item, GeminiTurn) else item for item in history]
         # Once a model has answered within this question, the question stays with it.
         earlier = [item.model for item in history if isinstance(item, GeminiTurn)]
-        models = earlier[-1:] or self.models
+        models = earlier[-1:] or self._available()
 
         for model in models:
             try:
@@ -164,6 +184,9 @@ class GeminiModel:
                     logger.warning(
                         "Gemini's %s is busy (%s), trying the next model", model, error.code
                     )
+                    self._rest(
+                        model, REST_AFTER_LIMIT_SECONDS if error.code == 429 else REST_SECONDS
+                    )
                     continue
                 logger.error("Gemini refused the request (%s): %s", error.code, error)
                 raise AssistantFailedError(
@@ -171,6 +194,7 @@ class GeminiModel:
                 ) from error
             except SLOW:
                 logger.warning("Gemini's %s took too long, trying the next model", model)
+                self._rest(model)
                 continue
             except UNREACHABLE as error:
                 logger.error("Gemini can't be reached: %s", error)

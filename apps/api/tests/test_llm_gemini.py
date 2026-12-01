@@ -211,3 +211,52 @@ def test_a_question_stays_with_the_model_that_started_it(model: GeminiModel) -> 
     ]
     # Our wrapper never reaches Google: only Gemini's own content is sent.
     assert all(isinstance(item, types.Content) for item in model.sent[-1]["contents"])
+
+
+def test_a_busy_model_rests_and_is_not_waited_on_again(
+    model: GeminiModel, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    clock = [1000.0]
+    monkeypatch.setattr(llm.time, "monotonic", lambda: clock[0])
+    model.next += [busy(), response(types.Part(text="1"))]
+    model.respond("x", TOOLS, [model.question("?")])
+
+    # The next question goes straight to the model that answered.
+    model.next.append(response(types.Part(text="2")))
+    model.respond("x", TOOLS, [model.question("?")])
+    assert [request["model"] for request in model.sent] == [
+        "gemini-first",
+        "gemini-second",
+        "gemini-second",
+    ]
+
+    # After its rest the first model is asked again.
+    clock[0] += llm.REST_SECONDS + 1
+    model.next.append(response(types.Part(text="3")))
+    model.respond("x", TOOLS, [model.question("?")])
+    assert model.sent[-1]["model"] == "gemini-first"
+
+
+def test_when_every_model_rests_they_are_all_tried_anyway(
+    model: GeminiModel, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(llm.time, "monotonic", lambda: 1000.0)
+    model.next += [busy(), busy()]
+    with pytest.raises(AssistantFailedError):
+        model.respond("x", TOOLS, [model.question("?")])
+    model.next.append(response(types.Part(text="Здравей")))
+    assert model.respond("x", TOOLS, [model.question("?")]).text == "Здравей"
+    assert model.sent[-1]["model"] == "gemini-first"
+
+
+def test_a_model_over_its_minute_limit_rests_only_a_minute(
+    model: GeminiModel, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    clock = [1000.0]
+    monkeypatch.setattr(llm.time, "monotonic", lambda: clock[0])
+    model.next += [busy(429), response(types.Part(text="1"))]
+    model.respond("x", TOOLS, [model.question("?")])
+    clock[0] += llm.REST_AFTER_LIMIT_SECONDS + 1
+    model.next.append(response(types.Part(text="2")))
+    model.respond("x", TOOLS, [model.question("?")])
+    assert model.sent[-1]["model"] == "gemini-first"

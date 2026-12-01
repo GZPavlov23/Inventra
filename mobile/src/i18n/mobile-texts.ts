@@ -84,6 +84,25 @@ const en = {
     partly: (saved: string) => ` Already saved: ${saved}.`,
   },
 
+  till: {
+    title: 'Till',
+    close: 'Close the till',
+    cart: 'Cart',
+    empty: 'Scan a product to start',
+    notFound: 'No product with this barcode',
+    archived: 'This product is archived',
+    onlyLeft: (amount: string) => `Only ${amount} on the shelf`,
+    howMuch: { pcs: 'How many pieces?', kg: 'How many kilograms?', l: 'How many litres?' },
+    inAll: 'The whole amount, together with what is already in the cart.',
+    add: 'Add to the cart',
+    finalize: 'Finalize sale',
+    recorded: (amount: string) => `Sale of ${amount} recorded`,
+    unsure: 'Couldn’t reach the server. Check the Sales page before trying again, the sale may have gone through.',
+    clear: 'Clear',
+    clearTitle: 'Clear the cart?',
+    clearText: 'Every product is taken out of it. Nothing is sold.',
+  },
+
   scan: {
     title: 'Scan',
     titleSell: 'Scan to sell',
@@ -437,6 +456,25 @@ const bg: typeof en = {
     change: 'Смени',
     total: 'Общо',
     partly: (saved) => ` Вече е записано: ${saved}.`,
+  },
+
+  till: {
+    title: 'Каса',
+    close: 'Затвори касата',
+    cart: 'Количка',
+    empty: 'Сканирай продукт, за да започнеш',
+    notFound: 'Няма продукт с този баркод',
+    archived: 'Продуктът е архивиран',
+    onlyLeft: (amount) => `На рафта има само ${amount}`,
+    howMuch: { pcs: 'Колко бройки?', kg: 'Колко килограма?', l: 'Колко литра?' },
+    inAll: 'Цялото количество, заедно с вече сложеното в количката.',
+    add: 'Добави в количката',
+    finalize: 'Финализирай',
+    recorded: (amount) => `Записана е продажба за ${amount}`,
+    unsure: 'Няма връзка със сървъра. Провери в Продажби, преди да опиташ пак: продажбата може да е записана.',
+    clear: 'Изчисти',
+    clearTitle: 'Да изчистя ли количката?',
+    clearText: 'Всички продукти се махат от нея. Нищо не се продава.',
   },
 
   scan: {

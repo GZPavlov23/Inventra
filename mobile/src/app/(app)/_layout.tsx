@@ -14,8 +14,8 @@ import { WeatherProvider } from '@/weather/weather-provider'
 // the API, which answers 401 to anyone who is not logged in.
 export default function AppLayout() {
   const { state } = useAuth()
-  // The camera takes the whole screen.
-  const scanning = usePathname() === '/scan'
+  // The scanner and the till take the whole screen.
+  const fullScreen = ['/scan', '/till'].includes(usePathname())
   if (state.status === 'loading') return <FullPageSpinner />
   if (state.status === 'anonymous') return <Redirect href="/login" />
 
@@ -24,11 +24,11 @@ export default function AppLayout() {
       <PortalHost>
         <NewSaleProvider>
           <Reminders />
-          {!scanning && <AppHeader />}
+          {!fullScreen && <AppHeader />}
           <View style={{ flex: 1 }}>
             <Slot />
           </View>
-          {!scanning && <TabBar />}
+          {!fullScreen && <TabBar />}
         </NewSaleProvider>
       </PortalHost>
     </WeatherProvider>

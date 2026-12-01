@@ -1,6 +1,6 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { router, useLocalSearchParams } from 'expo-router'
-import { CircleCheck, Mic, ScanLine, ShoppingCart } from 'lucide-react-native'
+import { CircleCheck, Mic, ScanBarcode, ScanLine, ShoppingCart } from 'lucide-react-native'
 import { useEffect, useState } from 'react'
 import { Pressable, View } from 'react-native'
 
@@ -68,6 +68,7 @@ export function SellPage() {
   return (
     <>
       <PageTitle title={texts.sell.title} subtitle={texts.sell.subtitle} />
+      <Button icon={ScanBarcode} onPress={() => router.push('/till')} style={{ height: 52 }}>{texts.till.title}</Button>
       <Row gap={10}>
         <View style={{ flex: 1 }}>
           <SearchInput accessibilityLabel={texts.sell.find} placeholder={texts.sell.find} value={search} onChangeText={setSearch} />

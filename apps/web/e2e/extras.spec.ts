@@ -136,7 +136,7 @@ test.describe('owner', () => {
 
   test('your month adds up the month so far and steps back to the month before', async ({ page }) => {
     const firstOfMonth = `${day(0).slice(0, 8)}01`
-    const summary = await json<{ revenue: string; profit: string }>(page, `/sales/summary?date_from=${firstOfMonth}&date_to=${day(0)}`)
+    const summary = await json<{ sales: number; revenue: string; profit: string }>(page, `/sales/summary?date_from=${firstOfMonth}&date_to=${day(0)}`)
     const name = (offset: number) => {
       const moment = new Date()
       moment.setDate(1)
@@ -147,8 +147,13 @@ test.describe('owner', () => {
     await page.goto('/')
     await page.getByRole('link', { name: 'Your month so far' }).click()
     await expect(page.getByRole('heading', { name: `Your ${name(0)}`, level: 2 })).toBeVisible()
-    await expect(page.getByRole('region', { name: 'You sold' })).toContainText(money(summary.revenue))
-    await expect(page.getByRole('region', { name: 'You sold' })).toContainText(money(summary.profit))
+    if (summary.sales === 0) {
+      // On the first of the month nothing may be sold yet: the page says so instead of 0 €.
+      await expect(page.getByText('A quiet page.')).toBeVisible()
+    } else {
+      await expect(page.getByRole('region', { name: 'You sold' })).toContainText(money(summary.revenue))
+      await expect(page.getByRole('region', { name: 'You sold' })).toContainText(money(summary.profit))
+    }
 
     await page.getByRole('navigation', { name: 'Months' }).getByRole('link', { name: new RegExp(name(-1)) }).click()
     await expect(page.getByRole('heading', { name: new RegExp(`^Your ${name(-1)}`), level: 2 })).toBeVisible()

@@ -1,5 +1,6 @@
 import { Outlet, useLocation } from 'react-router'
 
+import { Assistant } from '@/components/assistant/assistant-panel'
 import { AppHeader } from '@/components/layout/app-header'
 import { PageTransition } from '@/components/layout/page-transition'
 import { FloatingNewSale } from '@/components/new-sale/floating-new-sale'
@@ -30,6 +31,7 @@ export function AppLayout() {
           </PageTransition>
         </main>
         <FloatingNewSale />
+        <Assistant />
       </div>
     </NewSaleProvider>
   )

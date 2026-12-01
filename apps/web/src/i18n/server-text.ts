@@ -52,6 +52,17 @@ const BULGARIAN: [RegExp, (...parts: string[]) => string][] = [
   [/^Your session has expired\. Please log in again$/, () => 'Сесията ти изтече. Влез отново'],
   [/^Your role doesn't allow this\. Ask the store's owner$/, () => 'Ролята ти не позволява това. Попитай собственика на магазина'],
   [/^The email could not be sent\. Try again in a few minutes$/, () => 'Имейлът не можа да бъде изпратен. Опитай пак след няколко минути'],
+  // The assistant
+  [/^The assistant is not set up on this server$/, () => 'Асистентът не е настроен на този сървър'],
+  [/^The assistant can't answer this question$/, () => 'Асистентът не може да отговори на този въпрос'],
+  [/^The assistant didn't answer\. Try asking again$/, () => 'Асистентът не отговори. Попитай пак'],
+  [/^The question needed too many steps\. Try asking it more simply$/, () => 'Въпросът изискваше твърде много стъпки. Попитай по-просто'],
+  [/^The assistant is busy right now\. Try again in a minute$/, () => 'Асистентът е зает в момента. Опитай пак след минута'],
+  [/^The assistant couldn't answer right now\. Try again$/, () => 'Асистентът не успя да отговори сега. Опитай пак'],
+  [/^The assistant can't be reached\. Check the internet connection$/, () => 'Асистентът не може да бъде достигнат. Провери връзката с интернет'],
+  [/^Too many questions in the last hour\. Try again a little later$/, () => 'Твърде много въпроси за последния час. Опитай пак малко по-късно'],
+  [/^The conversation must start with a question and take turns$/, () => 'Разговорът трябва да започва с въпрос и да се редува'],
+  [/^The conversation must end with a question$/, () => 'Разговорът трябва да завършва с въпрос'],
   // Periods
   [/^The period ends before it starts$/, () => 'Периодът свършва, преди да е започнал'],
   [/^The period can't be longer than (\d+) days$/, (days) => `Периодът не може да е по-дълъг от ${days} дни`],

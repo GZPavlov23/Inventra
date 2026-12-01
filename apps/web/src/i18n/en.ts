@@ -886,6 +886,31 @@ export const en = {
   },
   notMeasured: 'Not measured yet',
 
+  assistant: {
+    open: 'Ask',
+    openLabel: 'Ask Inventra a question',
+    title: 'Ask Inventra',
+    description: "Answers come from your store's own reports.",
+    newChat: 'New conversation',
+    intro: 'Ask in your own words. I look the numbers up in your reports and tell you where to see them.',
+    tryAsking: 'For example',
+    ownerSuggestions: [
+      'How much did I earn this week?',
+      'What should I order for the next 7 days?',
+      'What expires by the end of the week?',
+      'Which product earned the most this month?',
+    ],
+    staffSuggestions: ['What expires today?', 'How much fresh milk is on the shelf?', 'Which deliveries are on the way?'],
+    placeholder: 'Ask something about the store…',
+    send: 'Send',
+    thinking: 'Looking it up…',
+    you: 'You',
+    seeIn: 'See in',
+    retry: 'Try again',
+    disclaimer: 'It only reads your data and can make mistakes. The linked page has the exact numbers.',
+    conversation: 'Conversation with the assistant',
+  },
+
   // What each server error code means, for a server sentence that i18n/server-text.ts doesn't
   // know word for word. English shows the server's own sentence, which is already English.
   errors: {
@@ -904,6 +929,10 @@ export const en = {
     unit_locked: "The unit can't change once the product has batches.",
     invalid_period: "This period doesn't make sense.",
     email_not_sent: 'The email could not be sent. Try again in a few minutes.',
+    assistant_unavailable: 'The assistant is not set up on this server.',
+    assistant_failed: "The assistant couldn't answer right now. Try again.",
+    assistant_refused: "The assistant can't answer this question.",
+    too_many_questions: 'Too many questions in the last hour. Try again a little later.',
     unknown: 'Something went wrong',
   },
 }

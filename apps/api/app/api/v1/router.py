@@ -1,6 +1,7 @@
 from fastapi import APIRouter
 
 from app.api.v1.routes import (
+    assistant,
     auth,
     batches,
     deliveries,
@@ -28,3 +29,4 @@ api_router.include_router(sales.router)
 api_router.include_router(reports.router)
 api_router.include_router(imports.router)
 api_router.include_router(forecasts.router)
+api_router.include_router(assistant.router)

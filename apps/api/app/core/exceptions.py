@@ -109,3 +109,23 @@ class EmailNotSentError(DomainError):
     # 503: the server itself is fine, but a service it relies on didn't answer.
     status_code = 503
     code = "email_not_sent"
+
+
+class AssistantUnavailableError(DomainError):
+    status_code = 503
+    code = "assistant_unavailable"
+
+
+class AssistantFailedError(DomainError):
+    status_code = 503
+    code = "assistant_failed"
+
+
+class AssistantRefusedError(DomainError):
+    status_code = 422
+    code = "assistant_refused"
+
+
+class TooManyQuestionsError(DomainError):
+    status_code = 429
+    code = "too_many_questions"

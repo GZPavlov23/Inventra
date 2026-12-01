@@ -34,6 +34,17 @@ class Settings(BaseSettings):
     smtp_password: SecretStr = SecretStr("")
     email_from: str = "Inventra <noreply@inventra.day>"
 
+    # The in-app assistant (Gemini). Without GEMINI_API_KEY it is simply not offered.
+    gemini_api_key: SecretStr = SecretStr("")
+    # Tried in this order: on the free tier a model is often busy, and the next one answers.
+    assistant_models: Annotated[list[str], NoDecode] = [
+        "gemini-3.8-flash",
+        "gemini-3.6-flash",
+        "gemini-3.5-flash-lite",
+    ]
+    # A cap per person, so a stuck tab or a curious visitor can't run up the bill.
+    assistant_questions_per_hour: int = 40
+
     # Authentication
     session_cookie_name: str = "inventra_session"
     session_lifetime_days: int = 7
@@ -55,7 +66,7 @@ class Settings(BaseSettings):
         # Secure cookies are only sent over HTTPS. Local development runs on plain HTTP.
         return self.environment != "development"
 
-    @field_validator("cors_origins", mode="before")
+    @field_validator("cors_origins", "assistant_models", mode="before")
     @classmethod
     def split_origins(cls, value: object) -> object:
         if isinstance(value, str):

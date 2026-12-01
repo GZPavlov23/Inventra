@@ -12,6 +12,7 @@ import json
 import os
 import sys
 from pathlib import Path
+from typing import Any
 
 import uvicorn
 from alembic import command
@@ -33,6 +34,35 @@ class FileEmailSender:
             outbox.write(json.dumps(line) + "\n")
 
 
+class ScriptedModel:
+    """Stands in for the language model: looks the question up with find_products and says what
+    it found.
+
+    So the browser tests go through the whole assistant (panel, API, the store's own report and
+    back) without calling a real model or spending anything.
+    """
+
+    def question(self, text: str) -> Any:
+        return {"question": text}
+
+    def answer(self, text: str) -> Any:
+        return {"answer": text}
+
+    def results(self, results: list[Any]) -> Any:
+        return {"results": [json.loads(result.text) for result in results]}
+
+    def respond(self, system: str, tools: list[Any], history: list[Any]) -> Any:
+        from app.core.llm import ModelTurn, ToolCall
+
+        last = history[-1]
+        if "question" in last:
+            call = ToolCall(id="e2e", name="find_products", args={"search": last["question"]})
+            return ModelTurn(text="", calls=[call], turn={"call": call.name})
+        names = ", ".join(product["name"] for product in last["results"][0]["products"])
+        # A page named the way the real model is told to, so the site's links are tested too.
+        return ModelTurn(text=f"Found: **{names or 'nothing'}**. See [[Inventory]].")
+
+
 def main() -> None:
     settings = get_settings()
     test_url = settings.test_database_url
@@ -49,6 +79,7 @@ def main() -> None:
     command.upgrade(alembic_config, "head")
 
     from app.core.email import get_email_sender
+    from app.core.llm import get_assistant_model
     from app.main import app
     from scripts.seed_demo import main as seed_demo
 
@@ -57,6 +88,7 @@ def main() -> None:
     outbox = Path(os.environ["E2E_OUTBOX"])
     outbox.write_text("", encoding="utf-8")
     app.dependency_overrides[get_email_sender] = lambda: FileEmailSender(outbox)
+    app.dependency_overrides[get_assistant_model] = ScriptedModel
 
     uvicorn.run(app, host="127.0.0.1", port=int(os.environ["E2E_PORT"]), log_level="warning")
 

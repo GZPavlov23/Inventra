@@ -17,6 +17,8 @@ dependencies = [
     # Runs the demand model. Exactly the version it was trained with: a saved model isn't
     # guaranteed to load correctly in any other one.
     "scikit-learn==1.7.2",
+    # The in-app assistant talks to Gemini through Google's official SDK.
+    "google-genai>=3.6,<4",
 ]
 
 [project.optional-dependencies]

@@ -9,10 +9,12 @@ from app.core.config import get_settings
 from app.core.email import EmailSender, get_email_sender
 from app.core.exceptions import ForbiddenError, NotAuthenticatedError
 from app.core.language import Language, language_from_header
+from app.core.llm import AssistantModel, get_assistant_model
 from app.core.permissions import Permission, can
 from app.db.session import get_db
 from app.models.store import Store
 from app.models.user import User
+from app.services.assistant_service import AssistantService
 from app.services.auth_service import AuthService
 from app.services.briefing_service import BriefingService
 from app.services.delivery_service import DeliveryService
@@ -172,3 +174,15 @@ def get_forecast_service(db: DbSession) -> ForecastService:
 
 
 ForecastServiceDep = Annotated[ForecastService, Depends(get_forecast_service)]
+
+
+AssistantModelDep = Annotated[AssistantModel | None, Depends(get_assistant_model)]
+
+
+def get_assistant_service(
+    db: DbSession, user: CurrentUser, model: AssistantModelDep, language: LanguageDep
+) -> AssistantService:
+    return AssistantService(db, user, model, language)
+
+
+AssistantServiceDep = Annotated[AssistantService, Depends(get_assistant_service)]

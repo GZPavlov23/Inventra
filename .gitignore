@@ -37,3 +37,9 @@ cloudflared.log
 
 # Videos and screenshots of the previous app (they show private notifications)
 mobile/inspo/
+
+# Design inspiration (screenshots and references, kept local)
+/inspo/
+
+# Lock files Word and PowerPoint leave next to an open document
+~$*
